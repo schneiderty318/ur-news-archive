@@ -49,7 +49,8 @@ function showBook(b){
  selected=b;$('detail-id').textContent=b.id+' / '+(b.kind||'CATALOG RECORD').toUpperCase();$('detail-shelf').textContent=sectionFor(b).name.toUpperCase();
  $('detail-title').textContent=b.title;$('detail-credit').textContent=b.credit;$('detail-blurb').textContent=b.blurb;
  $('detail-manual').hidden=b.id!=='E-020';
- $('detail-source').href=b.url;$('detail-source').textContent=b.id==='E-020'?'Watch NCP service film ↗':'Open reading source ↗';$('copy-status').textContent='';
+ $('detail-manual').href='e020.html';
+ $('detail-source').href=b.url;$('detail-source').textContent=b.id==='E-020'?'Watch NCP service film ↗':b.manual?'Open locked manual ↗':'Open reading source ↗';$('copy-status').textContent='';
  if(!$('book-dialog').open)$('book-dialog').showModal();document.title=b.title+' | Repository of the Mind';
 }
 function route(){
@@ -71,3 +72,4 @@ $('filters').onsubmit=e=>e.preventDefault();$('search').addEventListener('input'
 $('reset').onclick=()=>{$('search').value='';$('sort').value='catalog';routeTo('all');};
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);route();
 })();
+
